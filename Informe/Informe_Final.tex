@@ -124,9 +124,9 @@ El simulador fue desarrollado en JavaScript puro (sin dependencias externas ni h
 \subsection{Arquitectura por capas}
 La aplicación separa estrictamente la lógica de simulación, las definiciones de datos y la capa visual (Figura~\ref{fig:arch}):
 \begin{itemize}
-    \item \textbf{Capa de dominio (\texttt{models/})}: \texttt{ProcessSpec} valida entradas y bloqueos de E/S; \texttt{ProcessTransitions} controla las transiciones válidas de estado; \texttt{SchedulingAlgorithms} encapsula los metadatos de los cuatro algoritmos; y \texttt{SchedulerEngine} ejecuta la simulación discreta unidad por unidad.
-    \item \textbf{Capa de datos (\texttt{data/})}: \texttt{DefaultProcessData} provee tres conjuntos precargados: el taller de clase de \texttt{Planificación.xlsx} (procesos \texttt{A--G}), el ejemplo de las diapositivas de clase (\texttt{A--F}) y un conjunto clásico sin bloqueos (\texttt{P1--P5}).
-    \item \textbf{Capa de orquestación (\texttt{main.js})}: la clase \texttt{App} escucha los eventos personalizados (\texttt{CustomEvent}) emitidos por los controles, actualiza el motor y distribuye los reportes a las vistas.
+    \item \textbf{Capa de dominio (\texttt{models/})}: \texttt{ProcessSpec} valida entradas, bloqueos de E/S e instanciación múltiple (\texttt{baseId} y \texttt{createInstance()}); \texttt{SystemProcess} modela el núcleo permanente del Sistema Operativo activo desde $t=0$; \texttt{ProcessTransitions} controla las transiciones válidas de estado; \texttt{SchedulingAlgorithms} encapsula los metadatos de los cuatro algoritmos; y \texttt{SchedulerEngine} ejecuta la simulación discreta unidad por unidad excluyendo al \texttt{SO} de la cola de trabajos finitos de usuario.
+    \item \textbf{Capa de datos (\texttt{data/})}: \texttt{DefaultProcessData} provee \texttt{createSystemProcess()} para el \texttt{SO} residente y tres conjuntos de usuario precargados: el taller de clase de \texttt{Planificación.xlsx} (procesos \texttt{A--G}), el ejemplo de las diapositivas de clase (\texttt{A--F}) y un conjunto clásico sin bloqueos (\texttt{P1--P5}).
+    \item \textbf{Capa de orquestación (\texttt{main.js})}: la clase \texttt{App} mantiene la instancia única \texttt{systemProcess}, escucha los eventos personalizados (\texttt{CustomEvent}) emitidos por los controles (incluyendo \texttt{process-clone} en \texttt{cloneProcess()}), actualiza el motor y distribuye los reportes a las vistas.
     \item \textbf{Capa de presentación (\texttt{components/})}: integrada por \texttt{<scheduler-panel>}, \texttt{<process-list>}, \texttt{<process-card>}, \texttt{<gantt-chart>}, \texttt{<cpu-stats>}, \texttt{<metrics-table>}, \texttt{<comparison-panel>} y \texttt{<event-log>}.
 \end{itemize}
 
@@ -138,7 +138,14 @@ La aplicación separa estrictamente la lógica de simulación, las definiciones 
 \end{figure}
 
 \subsection{Diagrama de Clases UML}
-La Figura~\ref{fig:uml} detalla las clases reales implementadas en el proyecto, sus atributos, métodos públicos y relaciones de herencia (\texttt{HTMLElement}), composición (\texttt{App}, \texttt{ProcessList}, \texttt{SchedulerEngine}) y dependencia hacia los módulos de configuración y transiciones.
+La Figura~\ref{fig:uml} detalla las clases reales implementadas en el proyecto, sus atributos, métodos públicos y relaciones de herencia (\texttt{HTMLElement}), composición (\texttt{App}, \texttt{ProcessList}, \texttt{SchedulerEngine}) y dependencia hacia los módulos de configuración, transiciones y la entidad permanente \texttt{SystemProcess}.
+
+\subsection{Sistema Operativo residente y múltiples instancias}
+Siguiendo la distinción arquitectónica del proyecto base entre núcleo del sistema y aplicaciones de usuario:
+\begin{itemize}
+    \item \textbf{Proceso permanente del Sistema Operativo (\texttt{SO})}: modelado mediante \texttt{SystemProcess} (\texttt{kind = 'system'}), permanece activo desde $t=0$ con estado \emph{permanente}. No puede clonarse ni eliminarse, su identificador \texttt{SO} está reservado en el formulario de alta, no distorsiona las métricas promedio de los procesos finitos de usuario y su intervención en CPU se visualiza como \texttt{SO (PL)} cuando se habilita el costo del despachador.
+    \item \textbf{Múltiples instancias de una misma aplicación}: cada tarjeta de proceso de usuario ofrece el botón \emph{Abrir otra instancia}, el cual invoca \texttt{ProcessSpec.createInstance()} conservando el identificador base (\texttt{baseId}) y generando sufijos únicos (\texttt{A-2}, \texttt{A-3}, etc.) sin colisiones tras eliminaciones intermedias. Cada instancia compite de manera independiente en la cola de listos bajo los cuatro algoritmos.
+\end{itemize}
 
 \begin{figure}[H]
     \centering
@@ -358,8 +365,8 @@ A partir de la Tabla~\ref{tab:comp} y la síntesis visual de la Figura~\ref{fig:
 
 El sistema fue validado en dos niveles:
 \begin{enumerate}
-    \item \textbf{Pruebas unitarias automatizadas (\texttt{tests/scheduler.test.js})}: ejecutadas en Node.js sobre los cuatro algoritmos y validando invariantes estrictos en cada simulación ($t_{\text{CPU}} + t_{\text{disp}} + t_{\text{idle}} = t_{\text{encendido}}$, $T = I_f - I_i$, $T - t = \text{Espera} + \text{Bloqueo}$, $I_p = T/t$, rechazo de entradas inválidas en \texttt{ProcessSpec} y coincidencia exacta con los valores de \textbf{SJF} del taller \texttt{Planificación.xlsx} y las diapositivas).
-    \item \textbf{Verificación funcional en navegador}: comprobación interactiva sin errores de consola ni de red, verificando el diagrama de Gantt, cambio dinámico de algoritmo y Quantum $Q$, activación del despachador, inserción de procesos personalizados y comportamiento responsivo tanto en escritorio ($1280\times 900$) como en pantalla angosta ($649\times 866$).
+    \item \textbf{Pruebas unitarias automatizadas (\texttt{tests/scheduler.test.js})}: ejecutadas en Node.js sobre los cuatro algoritmos y validando invariantes estrictos en cada simulación ($t_{\text{CPU}} + t_{\text{disp}} + t_{\text{idle}} = t_{\text{encendido}}$, $T = I_f - I_i$, $T - t = \text{Espera} + \text{Bloqueo}$, $I_p = T/t$, rechazo de entradas inválidas en \texttt{ProcessSpec}, clonación no colisionante de instancias en los cuatro algoritmos, protección contra clonación/cola de \texttt{SystemProcess} y coincidencia exacta con los valores de \textbf{SJF} del taller \texttt{Planificación.xlsx} y las diapositivas).
+    \item \textbf{Verificación funcional en navegador}: comprobación interactiva sin errores de consola ni de red, verificando el diagrama de Gantt (incluida la fila azul \texttt{SO (PL)} al activar el despachador en RR), cambio dinámico de algoritmo y Quantum $Q$, tarjeta fija del \texttt{SO} (\emph{permanente}), clonación interactiva de múltiples instancias (\texttt{A} $\rightarrow$ \texttt{A-2} $\rightarrow$ \texttt{A-3}), rechazo del identificador reservado \texttt{SO} en el formulario y diseño responsivo.
 \end{enumerate}
 
 % ==================== 6. CONCLUSIONES ====================

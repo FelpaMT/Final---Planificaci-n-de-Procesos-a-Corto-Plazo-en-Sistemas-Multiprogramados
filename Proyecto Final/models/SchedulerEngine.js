@@ -19,7 +19,9 @@
             this.algorithm = algorithm;
             this.quantum = Math.max(1, Math.floor(Number(quantum) || 3));
             this.dispatcherCost = Math.max(0, Math.floor(Number(dispatcherCost) || 0));
-            this.specs = processes.map((p) => p.clone());
+            this.specs = processes
+                .filter((p) => !(typeof p.isSystem === 'function' && p.isSystem()))
+                .map((p) => p.clone());
             this.reset();
         }
 
@@ -34,7 +36,9 @@
             this.dispatcherTicks = 0;
             this.idleTicks = 0;
             this.cpuTimeline = []; // por tick: { tick, type: 'process'|'dispatcher'|'idle', processId, readyQueue, blocked }
-            this.logs = [];
+            this.logs = [
+                {tick: 0, message: 't=0: SO (Sistema operativo) activo desde el inicio como planificador y despachador.', kind: 'good'},
+            ];
 
             this.runtimes = this.specs.map((spec, index) => ({
                 index,

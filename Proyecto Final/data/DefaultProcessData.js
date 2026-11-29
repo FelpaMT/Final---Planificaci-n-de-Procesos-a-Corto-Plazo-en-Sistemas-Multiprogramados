@@ -1,6 +1,6 @@
 (function () {
     const NS = (window.ProcSim = window.ProcSim || {});
-    const {ProcessSpec} = NS;
+    const {ProcessSpec, SystemProcess} = NS;
 
     const PRESET_DATASETS = Object.freeze({
         'taller-excel': {
@@ -49,6 +49,11 @@
         return preset.processes.map((def) => new ProcessSpec(def));
     }
 
+    function createSystemProcess() {
+        return new SystemProcess();
+    }
+
     NS.PRESET_DATASETS = PRESET_DATASETS;
     NS.createPresetProcesses = createPresetProcesses;
+    NS.createSystemProcess = createSystemProcess;
 })();

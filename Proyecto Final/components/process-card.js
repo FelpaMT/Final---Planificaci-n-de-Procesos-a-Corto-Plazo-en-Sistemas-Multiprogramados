@@ -22,6 +22,31 @@
         render() {
             const spec = this._spec;
             const rt = this._runtime;
+            const isSystem = typeof spec.isSystem === 'function' && spec.isSystem();
+
+            if (isSystem) {
+                this.innerHTML = `
+                    <article class="proc-card proc-card-system">
+                        <div class="proc-top">
+                            <div class="proc-name">
+                                <span class="swatch" style="background:var(--dispatcher)"></span>
+                                ${escapeHtml(spec.id)} — ${escapeHtml(spec.name)}
+                            </div>
+                            <span class="proc-status st-loaded">permanente</span>
+                        </div>
+                        <div class="seg-row">
+                            <span class="seg-chip">Inicio: t = 0</span>
+                            <span class="seg-chip">Siempre activo</span>
+                            <span class="seg-chip">Planificador / Despachador</span>
+                        </div>
+                        <div class="proc-actions">
+                            <span class="note" style="margin:0;width:100%;">Residente desde el arranque: gestiona las colas y turnos de CPU (no se clona ni se elimina).</span>
+                        </div>
+                    </article>
+                `;
+                return;
+            }
+
             const status = rt ? rt.status : PROCESS_STATES.NEW;
             const badge = STATUS_LABELS[status] || STATUS_LABELS[PROCESS_STATES.NEW];
 
@@ -49,10 +74,18 @@
                         ${blockChips}
                     </div>
                     <div class="proc-actions">
+                        <button type="button" data-action="clone" title="Crear otra instancia de este proceso">Abrir otra instancia</button>
                         <button type="button" data-action="remove" title="Eliminar proceso">Eliminar</button>
                     </div>
                 </article>
             `;
+
+            this.querySelector('[data-action="clone"]').addEventListener('click', () => {
+                this.dispatchEvent(new CustomEvent('process-clone', {
+                    detail: {id: spec.id},
+                    bubbles: true,
+                }));
+            });
 
             this.querySelector('[data-action="remove"]').addEventListener('click', () => {
                 this.dispatchEvent(new CustomEvent('process-remove', {

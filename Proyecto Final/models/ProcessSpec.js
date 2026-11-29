@@ -9,8 +9,9 @@
          * @param {number} params.arrival - Instante de llegada Ii (>= 0)
          * @param {number} params.burst - Tiempo total de CPU t (> 0)
          * @param {Array<{atExecuted: number, duration: number}>} [params.blocks]
+         * @param {string} [params.baseId] - Identificador base para múltiples instancias
          */
-        constructor({id, name, arrival, burst, blocks = []}) {
+        constructor({id, name, arrival, burst, blocks = [], baseId} = {}) {
             if (!id || typeof id !== 'string') {
                 throw new Error('El proceso requiere un ID válido');
             }
@@ -49,10 +50,20 @@
             }
 
             this.id = id.trim();
+            this.baseId = (typeof baseId === 'string' && baseId.trim()) ? baseId.trim() : this.id;
             this.name = (name || id).trim();
+            this.kind = 'application';
             this.arrival = arrival;
             this.burst = burst;
             this.blocks = normalizedBlocks;
+        }
+
+        isSystem() {
+            return this.kind === 'system';
+        }
+
+        isApplication() {
+            return this.kind === 'application';
         }
 
         totalBlockDuration() {
@@ -62,13 +73,65 @@
         clone(overrides = {}) {
             return new ProcessSpec({
                 id: overrides.id ?? this.id,
+                baseId: overrides.baseId ?? this.baseId,
                 name: overrides.name ?? this.name,
                 arrival: overrides.arrival ?? this.arrival,
                 burst: overrides.burst ?? this.burst,
                 blocks: overrides.blocks ?? this.blocks.map((b) => ({...b})),
             });
         }
+
+        /**
+         * Genera una nueva instancia de un proceso existente preservando su baseId
+         * y asignando un ID único con sufijo numérico (ej. A-2, A-3).
+         * @param {ProcessSpec} source
+         * @param {Array<ProcessSpec>} [existingProcesses]
+         * @returns {ProcessSpec}
+         */
+        static createInstance(source, existingProcesses = []) {
+            if (!source || (typeof source.isSystem === 'function' && source.isSystem())) {
+                throw new Error('El Sistema Operativo es permanente y no admite múltiples instancias.');
+            }
+            const existingIds = new Set(existingProcesses.map((p) => p.id));
+            let instanceCount = existingProcesses.filter((p) => p.baseId === source.baseId).length + 1;
+            while (existingIds.has(`${source.baseId}-${instanceCount}`)) {
+                instanceCount += 1;
+            }
+            return source.clone({
+                id: `${source.baseId}-${instanceCount}`,
+                baseId: source.baseId,
+            });
+        }
+    }
+
+    /**
+     * Representa el núcleo del Sistema Operativo: residente y en ejecución
+     * desde el instante t = 0. No compite como proceso de usuario ni termina.
+     */
+    class SystemProcess {
+        constructor({id = 'SO', name = 'Sistema operativo'} = {}) {
+            this.id = id;
+            this.baseId = id;
+            this.name = name;
+            this.kind = 'system';
+            this.arrival = 0;
+            this.burst = null;
+            this.blocks = [];
+        }
+
+        isSystem() {
+            return true;
+        }
+
+        isApplication() {
+            return false;
+        }
+
+        clone() {
+            throw new Error('El Sistema Operativo es único y permanente; no admite clonación.');
+        }
     }
 
     NS.ProcessSpec = ProcessSpec;
+    NS.SystemProcess = SystemProcess;
 })();

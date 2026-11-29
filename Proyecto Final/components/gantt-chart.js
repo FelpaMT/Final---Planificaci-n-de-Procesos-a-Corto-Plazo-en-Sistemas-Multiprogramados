@@ -12,7 +12,7 @@
                     <span><span class="swatch" style="background:var(--exec)"></span>Ejecución</span>
                     <span><span class="swatch" style="background:var(--blocked)"></span>Bloqueado (E/S)</span>
                     <span><span class="swatch" style="background:var(--ready-cell)"></span>Espera (Listo)</span>
-                    <span><span class="swatch" style="background:var(--dispatcher)"></span>Despachador (PL)</span>
+                    <span><span class="swatch" style="background:var(--dispatcher)"></span>SO / Despachador (PL)</span>
                     <span><span class="swatch" style="background:var(--free);border:1px solid var(--border-strong)"></span>CPU Inactiva</span>
                 </div>
                 <div class="tick-inspector" data-role="inspector"></div>
@@ -70,14 +70,14 @@
                 html += `<button type="button" class="g-head g-tick${isSel}" data-tick="${t}" title="Inspeccionar tick [${t}, ${t + 1})">${t + 1}</button>`;
             }
 
-            // Fila Despachador
+            // Fila Despachador (SO)
             if (showDispatcher) {
-                html += `<div class="g-label g-sticky" title="Planificador / Despachador">PL (Disp.)</div>`;
+                html += `<div class="g-label g-sticky" title="Sistema Operativo — Planificador / Despachador"><span class="swatch" style="background:var(--dispatcher)"></span>SO (PL)</div>`;
                 for (let t = 0; t < totalTicks; t += 1) {
                     const slot = report.cpuTimeline[t];
                     const cls = slot && slot.type === 'dispatcher' ? 'cell-disp' : 'cell-empty';
                     const sel = t === activeTick ? ' selected-col' : '';
-                    html += `<div class="g-cell ${cls}${sel}" data-tick="${t}" title="t=[${t}, ${t + 1}) · ${slot?.type === 'dispatcher' ? 'Despachador activo' : '—'}"></div>`;
+                    html += `<div class="g-cell ${cls}${sel}" data-tick="${t}" title="t=[${t}, ${t + 1}) · ${slot?.type === 'dispatcher' ? 'SO / Despachador activo' : '—'}"></div>`;
                 }
             }
 

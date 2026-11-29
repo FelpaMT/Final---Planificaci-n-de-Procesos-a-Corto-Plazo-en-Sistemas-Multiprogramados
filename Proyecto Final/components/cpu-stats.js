@@ -16,7 +16,7 @@
             const items = [
                 ['Tiempo encendido', `${r.totalTicks} u.t.`],
                 ['CPU procesos / % uso', `${r.processCpuTicks} u.t. (${formatPct(r.cpuUtilization, 1)})`],
-                ['CPU despachador / inactiva', `${r.dispatcherTicks} / ${r.idleTicks} u.t.`],
+                ['CPU despachador (SO) / inactiva', `${r.dispatcherTicks} / ${r.idleTicks} u.t.`],
                 ['Promedio de retorno (T)', formatNum(avg.turnaround)],
                 ['Promedio de espera', formatNum(avg.waitTime)],
                 ['Promedio tiempo perdido', formatNum(avg.lostTime)],

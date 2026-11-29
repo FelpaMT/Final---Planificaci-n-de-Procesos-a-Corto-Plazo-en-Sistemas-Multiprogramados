@@ -2,8 +2,10 @@
     const NS = (window.ProcSim = window.ProcSim || {});
     const {
         SCHEDULING_ALGORITHMS,
+        ProcessSpec,
         SchedulerEngine,
         createPresetProcesses,
+        createSystemProcess,
     } = NS;
 
     class App {
@@ -13,6 +15,7 @@
             this.algorithm = SCHEDULING_ALGORITHMS.FCFS;
             this.quantum = 3;
             this.dispatcherCost = 0;
+            this.systemProcess = createSystemProcess();
             this.processes = createPresetProcesses(this.presetId);
             this.playTimer = null;
 
@@ -86,15 +89,29 @@
                 this.initEngine(true);
             });
 
+            this.root.addEventListener('process-clone', (e) => this.cloneProcess(e.detail.id));
+
             this.root.addEventListener('process-remove', (e) => {
+                if (e.detail.id === this.systemProcess.id) return;
                 if (this.processes.length <= 1) {
-                    this.eventLog.add('Debe permanecer al menos un proceso en la simulación.', 'warn');
+                    this.eventLog.add('Debe permanecer al menos un proceso de usuario en la simulación.', 'warn');
                     return;
                 }
                 this.stopPlaying();
                 this.processes = this.processes.filter((p) => p.id !== e.detail.id);
                 this.initEngine(true);
             });
+        }
+
+        cloneProcess(processId) {
+            const source = this.processes.find((p) => p.id === processId);
+            if (!source || !source.isApplication()) return;
+
+            const instance = ProcessSpec.createInstance(source, this.processes);
+            this.stopPlaying();
+            this.processes.push(instance);
+            this.initEngine(true);
+            this.eventLog.add(`＋ Nueva instancia de ${source.name}: ${instance.id}.`, 'good');
         }
 
         initEngine(autoRun = true) {
@@ -142,10 +159,13 @@
                 finished: report.finished,
             });
 
-            this.processList.data = this.processes.map((spec) => ({
-                spec,
-                runtime: this.engine.runtimeMap.get(spec.id),
-            }));
+            this.processList.data = {
+                systemProcess: this.systemProcess,
+                items: this.processes.map((spec) => ({
+                    spec,
+                    runtime: this.engine.runtimeMap.get(spec.id),
+                })),
+            };
 
             this.ganttChart.data = report;
             this.cpuStats.data = report;

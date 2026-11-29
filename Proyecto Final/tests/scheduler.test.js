@@ -13,7 +13,7 @@
     }
 
     const NS = window.ProcSim;
-    const {SCHEDULING_ALGORITHMS, ProcessSpec, SchedulerEngine, createPresetProcesses} = NS;
+    const {SCHEDULING_ALGORITHMS, ProcessSpec, SystemProcess, SchedulerEngine, createPresetProcesses, createSystemProcess} = NS;
 
     function assert(condition, message) {
         if (!condition) throw new Error(`FALLO: ${message}`);
@@ -135,6 +135,55 @@
         const comparisons = SchedulerEngine.compareAll({processes: taller, quantum: 4, dispatcherCost: 0});
         assert(comparisons.length === 4, 'compareAll debe devolver 4 algoritmos');
         comparisons.forEach(assertInvariants);
+
+        // 7. Múltiples instancias de un mismo proceso
+        const base = new ProcessSpec({
+            id: 'A',
+            name: 'Chrome',
+            arrival: 1,
+            burst: 5,
+            blocks: [{atExecuted: 2, duration: 2}],
+        });
+        const list = [base];
+        const inst2 = ProcessSpec.createInstance(base, list);
+        list.push(inst2);
+        const inst3 = ProcessSpec.createInstance(inst2, list);
+        list.push(inst3);
+        assert(inst2.id === 'A-2' && inst2.baseId === 'A', 'primera clonación debe generar A-2 con baseId A');
+        assert(inst3.id === 'A-3' && inst3.baseId === 'A', 'clonar desde A-2 debe generar A-3 conservando baseId A');
+        assert(inst2.name === base.name && inst2.arrival === base.arrival && inst2.burst === base.burst, 'instancia debe heredar datos del proceso origen');
+
+        // Si se elimina A-2, la siguiente instancia no debe colisionar con A-3
+        const filtered = [base, inst3];
+        const inst4 = ProcessSpec.createInstance(base, filtered);
+        assert(inst4.id === 'A-4', 'si A-2 fue eliminada y existe A-3, la nueva instancia debe ser A-4');
+
+        // Simular todas las políticas con múltiples instancias activas
+        for (const algo of Object.values(SCHEDULING_ALGORITHMS)) {
+            const multiReport = new SchedulerEngine({processes: list, algorithm: algo, quantum: 2}).runToCompletion();
+            assertInvariants(multiReport);
+            assert(multiReport.rows.length === 3, `${algo}: debe planificar las 3 instancias`);
+        }
+
+        // 8. Sistema Operativo (permanente desde t = 0, no se clona ni compite como proceso de usuario)
+        const so = createSystemProcess();
+        assert(so instanceof SystemProcess && so.id === 'SO' && so.isSystem() && !so.isApplication(), 'createSystemProcess debe devolver SystemProcess');
+        assert(so.arrival === 0, 'el Sistema Operativo está presente desde t=0');
+
+        let soCloneFailed = false;
+        try {
+            ProcessSpec.createInstance(so, [so, ...list]);
+        } catch (_err) {
+            soCloneFailed = true;
+        }
+        assert(soCloneFailed, 'no debe permitirse clonar el Sistema Operativo');
+
+        const withSoReport = new SchedulerEngine({
+            processes: [so, ...classic],
+            algorithm: SCHEDULING_ALGORITHMS.FCFS,
+        }).runToCompletion();
+        assertInvariants(withSoReport);
+        assert(withSoReport.rows.length === 4 && withSoReport.totalTicks === 26, 'el SO no debe distorsionar la cola ni las métricas de los procesos de usuario');
 
         console.log('OK: todas las pruebas del simulador de planificación pasaron');
     }

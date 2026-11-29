@@ -88,6 +88,8 @@
                         let idx = (this._items ? this._items.length : 0) + 1;
                         while (existingIds.has(`P${idx}`)) idx += 1;
                         id = `P${idx}`;
+                    } else if (id.toUpperCase() === 'SO') {
+                        throw new Error('El identificador "SO" está reservado para el Sistema Operativo.');
                     } else if (existingIds.has(id)) {
                         throw new Error(`Ya existe un proceso con ID "${id}".`);
                     }
@@ -120,8 +122,14 @@
             });
         }
 
-        set data(items) {
-            this._items = items;
+        set data(payload) {
+            if (Array.isArray(payload)) {
+                this._systemProcess = null;
+                this._items = payload;
+            } else {
+                this._systemProcess = payload?.systemProcess || null;
+                this._items = payload?.items || [];
+            }
             this.ensureDOM();
             this.render();
         }
@@ -130,6 +138,13 @@
             const container = this.querySelector('[data-role="list"]');
             if (!container || !this._items) return;
             container.innerHTML = '';
+
+            if (this._systemProcess) {
+                const sysCard = document.createElement('process-card');
+                sysCard.data = {spec: this._systemProcess, runtime: null, color: 'var(--dispatcher)', index: -1};
+                container.appendChild(sysCard);
+            }
+
             this._items.forEach(({spec, runtime}, i) => {
                 const card = document.createElement('process-card');
                 card.data = {spec, runtime, color: colorForIndex(i), index: i};
