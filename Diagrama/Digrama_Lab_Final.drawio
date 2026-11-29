@@ -1,0 +1,610 @@
+<mxfile host="Electron" pages="5">
+  <diagram name="1. Arquitectura del Simulador" id="arch_sim">
+    <mxGraphModel dx="1334" dy="1367" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch_sim_c2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontFamily=Helvetica;fontStyle=1;fontColor=#1B1D1F;" value="Arquitectura del Simulador de Planificación de CPU&amp;nbsp;" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFAF8;strokeColor=#C7C4B8;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=1;align=center;verticalAlign=middle;spacing=8;" value="" vertex="1">
+          <mxGeometry height="230" width="1280" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=1;fontColor=#B5762F;" value="CAPA DE PRESENTACIÓN (Web Components + styles.css)" vertex="1">
+          <mxGeometry height="24" width="420" x="56" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4E7D4;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=1;align=center;verticalAlign=middle;spacing=8;" value="" vertex="1">
+          <mxGeometry height="130" width="1280" x="40" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=1;fontColor=#8C581E;" value="CAPA DE ORQUESTACIÓN (index.html + main.js)" vertex="1">
+          <mxGeometry height="24" width="420" x="56" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBFAF8;strokeColor=#C7C4B8;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=1;align=center;verticalAlign=middle;spacing=8;" value="" vertex="1">
+          <mxGeometry height="300" width="1280" x="40" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=1;fontColor=#2F6F9E;" value="CAPA DE DOMINIO, DATOS Y PRUEBAS (window.ProcSim)" vertex="1">
+          <mxGeometry height="24" width="460" x="56" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;scheduler-panel&amp;gt;&lt;/b&gt;&lt;br&gt;Algoritmo, Quantum Q,&lt;br&gt;Despachador, Play/Paso" vertex="1">
+          <mxGeometry height="72" width="195" x="60" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;process-list&amp;gt;&lt;/b&gt;&lt;br&gt;+ &amp;lt;process-card&amp;gt;&lt;br&gt;Cola y alta de procesos" vertex="1">
+          <mxGeometry height="72" width="195" x="275" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E8B57;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;gantt-chart&amp;gt;&lt;/b&gt;&lt;br&gt;Línea de tiempo por tick&lt;br&gt;e inspector de colas" vertex="1">
+          <mxGeometry height="72" width="200" x="490" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E8B57;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;cpu-stats&amp;gt;&lt;/b&gt;&lt;br&gt;Uso CPU, inactiva,&lt;br&gt;promedios globales" vertex="1">
+          <mxGeometry height="72" width="185" x="710" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E8B57;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;metrics-table&amp;gt;&lt;/b&gt;&lt;br&gt;T, T-t, Espera, Ip, Tr&lt;br&gt;+ Exportar CSV" vertex="1">
+          <mxGeometry height="72" width="190" x="915" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C57A6;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;comparison-panel&amp;gt;&lt;/b&gt;&lt;br&gt;FCFS vs SJF vs&lt;br&gt;SRTF vs RR" vertex="1">
+          <mxGeometry height="72" width="175" x="1125" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B6F76;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;&amp;lt;event-log&amp;gt;&lt;/b&gt;&lt;br&gt;Bitácora cronológica" vertex="1">
+          <mxGeometry height="62" width="195" x="60" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1D1F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;App (main.js)&lt;/b&gt;&lt;br&gt;Escucha CustomEvents (algorithm-change, quantum-change, sim-step, process-add...)&lt;br&gt;Actualiza SchedulerEngine, memoiza comparativa y re-renderiza componentes" vertex="1">
+          <mxGeometry height="70" width="580" x="380" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F3E9;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;SchedulerEngine (models/SchedulerEngine.js)&lt;/b&gt;&lt;br&gt;Simulación discreta por tick [t, t+1)&lt;br&gt;Colas: READY / RUNNING / BLOCKED / TERMINATED&lt;br&gt;step() · runToCompletion() · getReport() · compareAll()" vertex="1">
+          <mxGeometry height="105" width="480" x="420" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;ProcessSpec (models/ProcessSpec.js)&lt;/b&gt;&lt;br&gt;Valida ID, llegada Ii, ráfaga t&lt;br&gt;y bloqueos E/S (atExecuted, duration)" vertex="1">
+          <mxGeometry height="76" width="290" x="65" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;ProcessTransitions + Transitions&lt;/b&gt;&lt;br&gt;Máquina de estados finitos del proceso&lt;br&gt;(NEW→READY→RUNNING↔BLOCKED→TERMINATED)" vertex="1">
+          <mxGeometry height="68" width="290" x="65" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C57A6;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;SchedulingAlgorithms.js&lt;/b&gt;&lt;br&gt;Metadatos: FCFS, SJF, SRTF, RR" vertex="1">
+          <mxGeometry height="68" width="330" x="960" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6763A;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;DefaultProcessData.js&lt;/b&gt;&lt;br&gt;Presets: taller-excel (A–G), PDF 2.4 (A–F), clásico" vertex="1">
+          <mxGeometry height="68" width="330" x="960" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F0EA;strokeColor=#C7C4B8;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;utils/:&lt;/b&gt; colors.js · format.js" vertex="1">
+          <mxGeometry height="44" width="290" x="65" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5EFF8;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Pruebas Unitarias (tests/scheduler.test.js)&lt;/b&gt;&lt;br&gt;Ejecutable en Node.js y navegador: invariantes de CPU,&lt;br&gt;verificación contra Planificación.xlsx y PDF 2.4" vertex="1">
+          <mxGeometry height="82" width="480" x="420" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c25" edge="1" parent="1" source="arch_sim_c10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="arch_sim_c17" value="CustomEvents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c26" edge="1" parent="1" source="arch_sim_c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="arch_sim_c17" value="add / remove">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c27" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E8B57;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.55;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c12" value="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c28" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E8B57;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.68;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c13" value="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c29" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E8B57;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c14" value="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c30" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6C57A6;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c15" value="compareAll()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c31" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.05;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c16" value="logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="440" />
+              <mxPoint x="157" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_sim_c32" edge="1" parent="1" source="arch_sim_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=2;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="arch_sim_c18" value="step() / runToCompletion()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c33" edge="1" parent="1" source="arch_sim_c19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="arch_sim_c18" value="specs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c34" edge="1" parent="1" source="arch_sim_c20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="arch_sim_c18" value="processTransition()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c35" edge="1" parent="1" source="arch_sim_c21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6C57A6;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" target="arch_sim_c18" value="estrategia">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_sim_c36" edge="1" parent="1" source="arch_sim_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A6763A;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="arch_sim_c17" value="createPresetProcesses()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1310" y="709" />
+              <mxPoint x="1310" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_sim_c37" edge="1" parent="1" source="arch_sim_c24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=1;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch_sim_c18" value="valida">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Estados y Métricas del Proceso" id="proc_states">
+    <mxGraphModel dx="774" dy="793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="proc_states_c2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontFamily=Helvetica;fontStyle=1;fontColor=#1B1D1F;" value="Ciclo de Vida de Procesos (ProcessTransitions.js) y Fórmulas de Evaluación" vertex="1">
+          <mxGeometry height="34" width="880" x="40" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=0;fontColor=#6B6F76;" value="Modelo de 5 estados implementado en el motor discreto para planificación multiprogramada con bloqueos de E/S" vertex="1">
+          <mxGeometry height="24" width="960" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F0EA;strokeColor=#6B6F76;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;NEW&lt;/b&gt;&lt;br&gt;(Nuevo)&lt;br&gt;&lt;i&gt;arrival &amp;gt; t&lt;/i&gt;" vertex="1">
+          <mxGeometry height="76" width="165" x="80" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EBD2;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;READY&lt;/b&gt;&lt;br&gt;(Listo)&lt;br&gt;&lt;i&gt;En cola de listos&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="360" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F3E9;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;RUNNING&lt;/b&gt;&lt;br&gt;(En CPU)&lt;br&gt;&lt;i&gt;Ejecuta 1 tick / u.t.&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="710" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#A23B3B;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;BLOCKED&lt;/b&gt;&lt;br&gt;(Bloqueado E/S)&lt;br&gt;&lt;i&gt;blockRemaining &amp;gt; 0&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="195" x="535" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5EFF8;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;TERMINATED&lt;/b&gt;&lt;br&gt;(Terminado)&lt;br&gt;&lt;i&gt;remaining == 0 (If)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="76" width="185" x="1040" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c9" edge="1" parent="1" source="proc_states_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="proc_states_c5" value="ADMIT (t == Ii)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c10" edge="1" parent="1" source="proc_states_c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=2;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="proc_states_c6" value="DISPATCH (FCFS / SJF / SRTF / RR)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c11" edge="1" parent="1" source="proc_states_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" target="proc_states_c5" value="PREEMPT (Quantum Q en RR / menor restante en SRTF)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="175" />
+              <mxPoint x="483" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="proc_states_c12" edge="1" parent="1" source="proc_states_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A23B3B;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="proc_states_c7" value="BLOCK (executed == atExecuted)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="proc_states_c13" edge="1" parent="1" source="proc_states_c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="proc_states_c5" value="UNBLOCK (blockRemaining == 0)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="proc_states_c14" edge="1" parent="1" source="proc_states_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=2;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="proc_states_c8" value="FINISH (remaining == 0)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBFAF8;strokeColor=#1B1D1F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="" vertex="1">
+          <mxGeometry height="190" width="1145" x="80" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c16" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontFamily=Helvetica;fontStyle=1;fontColor=#B5762F;" value="MÉTRICAS CALCULADAS POR PROCESO Y PROMEDIOS GLOBALES" vertex="1">
+          <mxGeometry height="24" width="600" x="100" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DDDBD3;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Retorno (T)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;code&gt;T = If - Ii&lt;/code&gt;&lt;br&gt;&lt;br&gt;Tiempo total desde llegada hasta finalización." vertex="1">
+          <mxGeometry height="120" width="205" x="100" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DDDBD3;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Tiempo Perdido&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;code&gt;T. Perdido = T - t&lt;/code&gt;&lt;br&gt;&lt;br&gt;Suma de espera en cola + tiempo bloqueado." vertex="1">
+          <mxGeometry height="120" width="205" x="325" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DDDBD3;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Tiempo de Espera&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;code&gt;Espera = T - t - Bloqueo&lt;/code&gt;&lt;br&gt;&lt;br&gt;Ticks en estado READY sin CPU." vertex="1">
+          <mxGeometry height="120" width="205" x="550" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DDDBD3;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Penalidad (Ip)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;code&gt;Ip = T / t&lt;/code&gt;&lt;br&gt;&lt;br&gt;Factor de alargamiento respecto a CPU exclusiva." vertex="1">
+          <mxGeometry height="120" width="205" x="775" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_states_c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DDDBD3;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Respuesta (Tr)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;code&gt;Tr = 1ª CPU - Ii&lt;/code&gt;&lt;br&gt;&lt;br&gt;Demora desde llegada hasta primera ejecución." vertex="1">
+          <mxGeometry height="120" width="205" x="1000" y="628" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Flujo del Motor (Tick a Tick)" id="engine_flow">
+    <mxGraphModel dx="1334" dy="1367" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="engine_flow_c2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontFamily=Helvetica;fontStyle=1;fontColor=#1B1D1F;" value="Algoritmo de Simulación Discreta — SchedulerEngine.step()" vertex="1">
+          <mxGeometry height="34" width="860" x="40" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=0;fontColor=#6B6F76;" value="Orden determinista de eventos en cada unidad de tiempo [t, t + 1)" vertex="1">
+          <mxGeometry height="24" width="900" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c4" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1B1D1F;strokeColor=#1B1D1F;fontColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;fontStyle=1;" value="Inicio t = 0" vertex="1">
+          <mxGeometry height="70" width="70" x="475" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5EFF8;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;1. Desbloqueos en t&lt;/b&gt;&lt;br&gt;BLOCKED → READY si blockRemaining == 0" vertex="1">
+          <mxGeometry height="54" width="320" x="350" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EBD2;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;2. Llegadas en t&lt;/b&gt;&lt;br&gt;NEW → READY si arrival == t" vertex="1">
+          <mxGeometry height="54" width="320" x="350" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c7" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F4E7D4;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="3. ¿SRTF y listo más corto que activo?" vertex="1">
+          <mxGeometry height="88" width="230" x="395" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#A23B3B;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="Expropiar activo (PREEMPT)&lt;br&gt;Vuelve a READY (+ costo PL si &amp;gt; 0)" vertex="1">
+          <mxGeometry height="54" width="270" x="710" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c9" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F4E7D4;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="4. ¿CPU libre y hay candidato READY?" vertex="1">
+          <mxGeometry height="88" width="230" x="395" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F3E9;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="pickNextReady() según algoritmo&lt;br&gt;(o consume tick de Despachador PL)" vertex="1">
+          <mxGeometry height="56" width="270" x="710" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1D1F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;5. Ejecutar tick [t, t + 1)&lt;/b&gt;&lt;br&gt;Registra running / dispatcher / idle&lt;br&gt;Actualiza timeline, waitTime y blockedTime" vertex="1">
+          <mxGeometry height="62" width="360" x="330" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c12" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#E5EFF8;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="6a. ¿remaining == 0 en t + 1?" vertex="1">
+          <mxGeometry height="84" width="230" x="395" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5EFF8;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="FINISH → TERMINATED&lt;br&gt;Registra If = t + 1" vertex="1">
+          <mxGeometry height="52" width="270" x="710" y="702" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c14" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#A23B3B;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="6b. ¿Bloqueo E/S en executed?" vertex="1">
+          <mxGeometry height="84" width="230" x="395" y="796" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#A23B3B;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="BLOCK → BLOCKED&lt;br&gt;Carga blockRemaining = duración" vertex="1">
+          <mxGeometry height="52" width="270" x="710" y="812" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c16" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F9EBD2;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="6c. ¿RR y quantumUsed &amp;gt;= Q con espera?" vertex="1">
+          <mxGeometry height="84" width="230" x="395" y="906" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EBD2;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="PREEMPT → READY&lt;br&gt;Vuelve al final de la cola FIFO" vertex="1">
+          <mxGeometry height="52" width="270" x="710" y="922" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c18" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#E9F3E9;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=11;fontFamily=Helvetica;fontStyle=1;strokeWidth=1.5;spacing=6;" value="7. ¿Todos TERMINATED?" vertex="1">
+          <mxGeometry height="84" width="175" x="110" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c19" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#3E7A44;strokeColor=#3E7A44;fontColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;fontStyle=1;" value="Fin Reporte" vertex="1">
+          <mxGeometry height="70" width="70" x="162" y="912" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c20" edge="1" parent="1" source="engine_flow_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c21" edge="1" parent="1" source="engine_flow_c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c22" edge="1" parent="1" source="engine_flow_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c23" edge="1" parent="1" source="engine_flow_c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A23B3B;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c8" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c24" edge="1" parent="1" source="engine_flow_c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0.25;entryDx=0;entryDy=0;" target="engine_flow_c9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="455" />
+              <mxPoint x="568" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c25" edge="1" parent="1" source="engine_flow_c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c9" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c26" edge="1" parent="1" source="engine_flow_c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c10" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c27" edge="1" parent="1" source="engine_flow_c10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="574" />
+              <mxPoint x="600" y="574" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c28" edge="1" parent="1" source="engine_flow_c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c11" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c29" edge="1" parent="1" source="engine_flow_c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c30" edge="1" parent="1" source="engine_flow_c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c13" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c31" edge="1" parent="1" source="engine_flow_c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c14" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c32" edge="1" parent="1" source="engine_flow_c14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A23B3B;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c15" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c33" edge="1" parent="1" source="engine_flow_c14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c16" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c34" edge="1" parent="1" source="engine_flow_c16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c17" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="engine_flow_c35" edge="1" parent="1" source="engine_flow_c13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" target="engine_flow_c18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="728" />
+              <mxPoint x="1030" y="1020" />
+              <mxPoint x="310" y="1020" />
+              <mxPoint x="310" y="767" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c36" edge="1" parent="1" source="engine_flow_c15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A23B3B;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="838" />
+              <mxPoint x="1030" y="1020" />
+              <mxPoint x="310" y="1020" />
+              <mxPoint x="310" y="792" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c37" edge="1" parent="1" source="engine_flow_c17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="engine_flow_c18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="948" />
+              <mxPoint x="1030" y="1020" />
+              <mxPoint x="310" y="1020" />
+              <mxPoint x="310" y="817" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c38" edge="1" parent="1" source="engine_flow_c16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="engine_flow_c18" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="197" y="948" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c39" edge="1" parent="1" source="engine_flow_c18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A4E54;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="engine_flow_c5" value="No (t = t + 1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="197" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="engine_flow_c40" edge="1" parent="1" source="engine_flow_c18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=2;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="engine_flow_c19" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4. Comparativa y Turno Justo" id="algo_cmp">
+    <mxGraphModel dx="1290" dy="1322" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="algo_cmp_c2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontFamily=Helvetica;fontStyle=1;fontColor=#1B1D1F;" value="Comparativa de Algoritmos de Planificación a Corto Plazo (&quot;El Turno Justo&quot;)" vertex="1">
+          <mxGeometry height="34" width="920" x="40" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=0;fontColor=#6B6F76;" value="Criterios de decisión para sustentación e informe final: equidad, tiempo de respuesta vs. rendimiento" vertex="1">
+          <mxGeometry height="24" width="960" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B1D1F;strokeColor=#1B1D1F;fontColor=#FFFFFF;fontSize=13;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Planificador a Corto Plazo (Dispatcher)&lt;/b&gt;&lt;br&gt;Asigna la CPU a uno de los procesos en cola READY" vertex="1">
+          <mxGeometry height="74" width="420" x="450" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;1. FCFS&lt;/b&gt;&lt;br&gt;&lt;i&gt;First Come, First Served&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Tipo:&lt;/b&gt; No apropiativo (FIFO)&lt;br&gt;• &lt;b&gt;Criterio:&lt;/b&gt; Orden de llegada&lt;br&gt;• &lt;b&gt;Ventaja:&lt;/b&gt; Muy simple, cero sobrecarga&lt;br&gt;• &lt;b&gt;Desventaja:&lt;/b&gt; &lt;b&gt;Efecto convoy&lt;/b&gt;; procesos cortos esperan detrás de largos&lt;br&gt;• &lt;b&gt;Uso:&lt;/b&gt; Procesamiento por lotes (batch)" vertex="1">
+          <mxGeometry height="320" width="290" x="40" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;2. SJF&lt;/b&gt;&lt;br&gt;&lt;i&gt;Shortest Job First&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Tipo:&lt;/b&gt; No apropiativo&lt;br&gt;• &lt;b&gt;Criterio:&lt;/b&gt; Menor ráfaga total (t)&lt;br&gt;• &lt;b&gt;Ventaja:&lt;/b&gt; Minimiza el tiempo promedio de retorno y espera en lotes&lt;br&gt;• &lt;b&gt;Desventaja:&lt;/b&gt; Riesgo de &lt;b&gt;inanición&lt;/b&gt; en procesos largos; requiere estimar t&lt;br&gt;• &lt;b&gt;Uso:&lt;/b&gt; Entornos batch predecibles" vertex="1">
+          <mxGeometry height="320" width="290" x="355" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2;dashed=0;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;3. SRTF&lt;/b&gt;&lt;br&gt;&lt;i&gt;Shortest Remaining Time First&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Tipo:&lt;/b&gt; Apropiativo (expropiativo)&lt;br&gt;• &lt;b&gt;Criterio:&lt;/b&gt; Menor tiempo restante&lt;br&gt;• &lt;b&gt;Ventaja:&lt;/b&gt; Óptimo en tiempo promedio de espera/retorno con llegadas dinámicas&lt;br&gt;• &lt;b&gt;Desventaja:&lt;/b&gt; Más cambios de contexto e inanición para ráfagas largas&lt;br&gt;• &lt;b&gt;Uso:&lt;/b&gt; Optimización de espera promedio" vertex="1">
+          <mxGeometry height="320" width="290" x="670" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F3E9;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=2.5;dashed=0;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;4. Round Robin (RR)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Turno rotatorio o cíclico&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Tipo:&lt;/b&gt; Apropiativo por tiempo&lt;br&gt;• &lt;b&gt;Criterio:&lt;/b&gt; Cola FIFO + &lt;b&gt;Quantum (Q)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Ventaja:&lt;/b&gt; Garantiza &lt;b&gt;el turno justo&lt;/b&gt; y bajo tiempo de respuesta (Tr); sin inanición&lt;br&gt;• &lt;b&gt;Compromiso Q:&lt;/b&gt; Q grande → degenera en FCFS; Q pequeño → sobrecarga del despachador&lt;br&gt;• &lt;b&gt;Uso:&lt;/b&gt; Tiempo compartido / interactivo" vertex="1">
+          <mxGeometry height="320" width="295" x="985" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c9" edge="1" parent="1" source="algo_cmp_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="algo_cmp_c5" value="FIFO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c10" edge="1" parent="1" source="algo_cmp_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="algo_cmp_c6" value="min(t)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c11" edge="1" parent="1" source="algo_cmp_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.5;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="algo_cmp_c7" value="min(restante)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c12" edge="1" parent="1" source="algo_cmp_c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=2;dashed=0;fontSize=11;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="algo_cmp_c8" value="Quantum Q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="algo_cmp_c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4E7D4;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=12;fontFamily=Helvetica;fontStyle=0;strokeWidth=1.5;dashed=0;align=left;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Conclusión para el &quot;Turno Justo&quot; (sustentación):&lt;/b&gt; Ningún algoritmo es óptimo para todas las métricas a la vez. SJF y SRTF minimizan el tiempo promedio de retorno y espera, pero pueden causar inanición. &lt;b&gt;Round Robin&lt;/b&gt; sacrifica algo de retorno total (especialmente al contabilizar el costo del despachador) a cambio de equidad estricta: cada proceso listo recibe CPU periódicamente en a lo sumo (n - 1)·Q unidades, logrando tiempos de respuesta ágiles para sistemas interactivos." vertex="1">
+          <mxGeometry height="96" width="1240" x="40" y="610" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5. Diagrama de Clases UML" id="uml_classes">
+    <mxGraphModel dx="1334" dy="1367" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uml_classes_c2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontFamily=Helvetica;fontStyle=1;fontColor=#1B1D1F;" value="Diagrama de Clases UML — Simulador de Planificación de CPU&amp;nbsp;" vertex="1">
+          <mxGeometry height="32" width="960" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontFamily=Helvetica;fontStyle=0;fontColor=#6B6F76;" value="Clases reales del dominio, orquestación y Custom Elements (Web Components) con sus atributos, métodos y relaciones" vertex="1">
+          <mxGeometry height="22" width="1100" x="40" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B6F76;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#EFEDE6;padding:4px 6px;border-bottom:1px solid #6B6F76;&quot;&gt;&amp;lt;&amp;lt;Web API&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&lt;b&gt;HTMLElement&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;(API nativa del navegador)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+connectedCallback()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="220" x="680" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E5EFF8;padding:4px 6px;border-bottom:1px solid #2F6F9E;&quot;&gt;&lt;b&gt;SchedulerPanel&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-customElements: &amp;lt;scheduler-panel&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+connectedCallback()&lt;br&gt;+render()&lt;br&gt;+bindEvents()&lt;br&gt;+updateAlgorithmControls(algo)&lt;br&gt;+setState(state)&lt;br&gt;+emit(name, detail)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="195" x="40" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E5EFF8;padding:4px 6px;border-bottom:1px solid #2F6F9E;&quot;&gt;&lt;b&gt;ProcessList&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_items: Array&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+ensureDOM()&lt;br&gt;+connectedCallback()&lt;br&gt;+parseBlocks(raw)&lt;br&gt;+bindForm()&lt;br&gt;+set data(items)&lt;br&gt;+render()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="165" width="180" x="255" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E5EFF8;padding:4px 6px;border-bottom:1px solid #2F6F9E;&quot;&gt;&lt;b&gt;ProcessCard&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_runtime: Object&lt;br&gt;-_spec: ProcessSpec&lt;br&gt;-_color: string&lt;br&gt;-_index: number&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+set data(payload)&lt;br&gt;+render()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="180" x="455" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E9F3E9;padding:4px 6px;border-bottom:1px solid #3E7A44;&quot;&gt;&lt;b&gt;GanttChart&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_report: Object&lt;br&gt;-_selectedTick: number&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+ensureDOM()&lt;br&gt;+connectedCallback()&lt;br&gt;+set data(report)&lt;br&gt;+render()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="155" width="180" x="655" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E9F3E9;padding:4px 6px;border-bottom:1px solid #3E7A44;&quot;&gt;&lt;b&gt;CpuStats&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_report: Object&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+set data(report)&lt;br&gt;+render()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="155" x="855" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E9F3E9;padding:4px 6px;border-bottom:1px solid #3E7A44;&quot;&gt;&lt;b&gt;MetricsTable&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_report: Object&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+ensureDOM()&lt;br&gt;+connectedCallback()&lt;br&gt;+set data(report)&lt;br&gt;+render()&lt;br&gt;+exportCsv()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="175" x="1030" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C57A6;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#EFEAF8;padding:4px 6px;border-bottom:1px solid #6C57A6;&quot;&gt;&lt;b&gt;ComparisonPanel&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;-_comparisons: Array&lt;br&gt;-_quantum: number&lt;br&gt;-_dispatcherCost: number&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+set data(payload)&lt;br&gt;+render()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="165" x="1225" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B6F76;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#F2F0EA;padding:4px 6px;border-bottom:1px solid #6B6F76;&quot;&gt;&lt;b&gt;EventLog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;(bitácora DOM)&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+connectedCallback()&lt;br&gt;+setLogs(logs)&lt;br&gt;+add(msg, kind)&lt;br&gt;+clear()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="130" x="1405" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c13" edge="1" parent="1" source="uml_classes_c5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="137" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c14" edge="1" parent="1" source="uml_classes_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c15" edge="1" parent="1" source="uml_classes_c7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c16" edge="1" parent="1" source="uml_classes_c8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c17" edge="1" parent="1" source="uml_classes_c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="932" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c18" edge="1" parent="1" source="uml_classes_c10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1117" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c19" edge="1" parent="1" source="uml_classes_c11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1307" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c20" edge="1" parent="1" source="uml_classes_c12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6B6F76;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=10;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="195" />
+              <mxPoint x="790" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c21" edge="1" parent="1" source="uml_classes_c6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uml_classes_c7" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B1D1F;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#F4E7D4;padding:4px 6px;border-bottom:1px solid #1B1D1F;&quot;&gt;&lt;b&gt;App (main.js)&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+root: Element&lt;br&gt;+presetId: string&lt;br&gt;+algorithm: string&lt;br&gt;+quantum: number&lt;br&gt;+dispatcherCost: number&lt;br&gt;+processes: ProcessSpec[]&lt;br&gt;+engine: SchedulerEngine&lt;br&gt;+playTimer: number | null&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+bindEvents(): void&lt;br&gt;+initEngine(autoRun: boolean): void&lt;br&gt;+startPlaying(): void&lt;br&gt;+stopPlaying(): void&lt;br&gt;+render(): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="360" x="560" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F6F9E;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E5EFF8;padding:4px 6px;border-bottom:1px solid #2F6F9E;&quot;&gt;&lt;b&gt;ProcessSpec&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+id: string&lt;br&gt;+name: string&lt;br&gt;+arrival: number&lt;br&gt;+burst: number&lt;br&gt;+blocks: Array&amp;lt;{atExecuted, duration}&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+totalBlockDuration(): number&lt;br&gt;+clone(overrides): ProcessSpec&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="280" x="60" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3E7A44;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#E9F3E9;padding:4px 6px;border-bottom:1px solid #3E7A44;&quot;&gt;&lt;b&gt;SchedulerEngine&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+algorithm: string&lt;br&gt;+quantum: number&lt;br&gt;+dispatcherCost: number&lt;br&gt;+tick: number&lt;br&gt;+readyQueue: string[]&lt;br&gt;+runningId: string | null&lt;br&gt;+runtimes: Array&amp;lt;Runtime&amp;gt;&lt;br&gt;+cpuTimeline: Array&amp;lt;Slot&amp;gt;&lt;br&gt;+logs: Array&amp;lt;{tick, message, kind}&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+reset(): void&lt;br&gt;+step(): boolean&lt;br&gt;+runToCompletion(maxTicks): Report&lt;br&gt;+isFinished(): boolean&lt;br&gt;+pickNextReady(): Runtime | null&lt;br&gt;+getMetricsForProcess(rt): Metrics&lt;br&gt;+getReport(): Report&lt;br&gt;+static compareAll(opts): Report[]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="265" width="420" x="480" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B5762F;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#F9EBD2;padding:4px 6px;border-bottom:1px solid #B5762F;&quot;&gt;&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&lt;b&gt;ProcessTransitions&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+PROCESS_STATES: {NEW, READY, RUNNING, BLOCKED, TERMINATED}&lt;br&gt;+PROCESS_EVENTS: {ADMIT, DISPATCH, PREEMPT, BLOCK, UNBLOCK, FINISH}&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+processTransition(state, event): string | null&lt;br&gt;+createTransition(table): Function&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="310" x="1040" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C57A6;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#EFEAF8;padding:4px 6px;border-bottom:1px solid #6C57A6;&quot;&gt;&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&lt;b&gt;SchedulingAlgorithms&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+SCHEDULING_ALGORITHMS: {FCFS, SJF, SRTF, RR}&lt;br&gt;+ALGORITHM_META: Object&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;(constantes congeladas)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="310" x="1040" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6763A;fontColor=#1B1D1F;fontSize=11.5;fontFamily=Helvetica;strokeWidth=1.5;verticalAlign=top;align=left;spacing=0;overflow=hidden;" value="&lt;div style=&quot;text-align:center;background:#F4E7D4;padding:4px 6px;border-bottom:1px solid #A6763A;&quot;&gt;&amp;lt;&amp;lt;module&amp;gt;&amp;gt;&amp;lt;br&amp;gt;&lt;b&gt;DefaultProcessData&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;border-bottom:1px solid #C7C4B8;font-size:10.5px;&quot;&gt;+PRESET_DATASETS: Object&lt;/div&gt;&lt;div style=&quot;text-align:left;padding:5px 8px;font-size:10.5px;&quot;&gt;+createPresetProcesses(presetId): ProcessSpec[]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="125" width="280" x="60" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c28" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c5" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="137" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c29" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c6" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c30" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c8" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c31" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c9" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="932" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c32" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c10" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1117" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c33" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c11" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1307" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c34" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B1D1F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="uml_classes_c12" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c35" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3E7A44;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uml_classes_c24" value="1 (crea y ejecuta)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c36" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uml_classes_c23" value="1..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uml_classes_c37" edge="1" parent="1" source="uml_classes_c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A6763A;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;dashed=1;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uml_classes_c27" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c38" edge="1" parent="1" source="uml_classes_c27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A6763A;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uml_classes_c23" value="&amp;lt;&amp;lt;create&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c39" edge="1" parent="1" source="uml_classes_c24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2F6F9E;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=10;endArrow=open;endFill=0;dashed=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uml_classes_c23" value="specs 1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c40" edge="1" parent="1" source="uml_classes_c24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B5762F;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uml_classes_c25" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uml_classes_c41" edge="1" parent="1" source="uml_classes_c24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6C57A6;strokeWidth=1.3;fontSize=10;fontFamily=Helvetica;fontColor=#1B1D1F;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;dashed=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uml_classes_c26" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

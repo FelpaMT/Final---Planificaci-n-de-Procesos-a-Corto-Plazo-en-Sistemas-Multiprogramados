@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Planificación de Procesos — Corto Plazo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap" id="app">
+    <header>
+        <div class="kicker">SO · GESTIÓN DE PROCESOS · PLANIFICACIÓN A CORTO PLAZO</div>
+        <h1>Simulador de planificación de CPU ("el turno justo")</h1>
+        <p>Simulación multiprogramada con bloqueos de E/S y comparación de algoritmos <strong>FCFS</strong>, <strong>SJF</strong>, <strong>SRTF</strong> y <strong>Round Robin</strong> (quantum ajustable) con cálculo de retorno, tiempo perdido, espera, penalidad y respuesta.</p>
+    </header>
+
+    <div class="layout">
+        <!-- COLUMNA IZQUIERDA -->
+        <div>
+            <scheduler-panel></scheduler-panel>
+            <process-list></process-list>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div>
+            <section class="panel gantt-panel">
+                <h2>Diagrama de Gantt y estado de la CPU</h2>
+                <gantt-chart></gantt-chart>
+                <cpu-stats></cpu-stats>
+            </section>
+
+            <section class="panel">
+                <h2>Métricas por proceso y promedios</h2>
+                <metrics-table></metrics-table>
+            </section>
+
+            <section class="panel">
+                <h2>Comparativa de algoritmos (misma carga de trabajo)</h2>
+                <comparison-panel></comparison-panel>
+            </section>
+
+            <section class="panel">
+                <h2>Registro de eventos del planificador</h2>
+                <event-log></event-log>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Utilidades -->
+<script src="utils/colors.js"></script>
+<script src="utils/format.js"></script>
+
+<!-- Modelos -->
+<script src="models/Transitions.js"></script>
+<script src="models/ProcessTransitions.js"></script>
+<script src="models/SchedulingAlgorithms.js"></script>
+<script src="models/ProcessSpec.js"></script>
+<script src="models/SchedulerEngine.js"></script>
+<script src="data/DefaultProcessData.js"></script>
+
+<!-- Componentes (custom elements) -->
+<script src="components/scheduler-panel.js"></script>
+<script src="components/process-card.js"></script>
+<script src="components/process-list.js"></script>
+<script src="components/gantt-chart.js"></script>
+<script src="components/cpu-stats.js"></script>
+<script src="components/metrics-table.js"></script>
+<script src="components/comparison-panel.js"></script>
+<script src="components/event-log.js"></script>
+
+<!-- Orquestador -->
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Carpetas externas al entregable
+asignacion-de-memoria-principal/
+contenido/
+
+# Temporales de Draw.io
+*.bkp
+~$*
+.$*
+
+# Auxiliares de LaTeX (se conserva .tex y .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

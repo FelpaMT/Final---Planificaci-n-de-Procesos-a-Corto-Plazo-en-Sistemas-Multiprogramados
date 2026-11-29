@@ -1,0 +1,381 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+\definecolor{accent}{HTML}{B5762F}
+\definecolor{ink}{HTML}{1B1D1F}
+\definecolor{muted}{HTML}{6B6F76}
+\definecolor{okbg}{HTML}{E9F3E9}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ink,
+    urlcolor=accent,
+    citecolor=accent,
+    pdftitle={Informe Final - Simulador de Planificación de Procesos a Corto Plazo},
+    pdfauthor={Luis Felipe Mayorga Tibaquicha, Henry Ricaurte Mora, Cristian David Parroquiano}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14.5pt}
+\lhead{\small\textcolor{muted}{Sistemas Operativos · Planificación a Corto Plazo}}
+\rhead{\small\textcolor{muted}{Informe Final}}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\begin{document}
+
+% ==================== PORTADA ====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\small\texttt{\textcolor{accent}{SISTEMAS OPERATIVOS · LABORATORIO FINAL}}\par}
+    \vspace{0.8cm}
+    {\LARGE\bfseries Simulador Web de Planificación de Procesos a Corto Plazo en Sistemas Multiprogramados\par}
+    \vspace{0.4cm}
+    {\large Análisis de FCFS, SJF, SRTF y Round Robin (``el turno justo'')\par}
+    \vspace{1.2cm}
+    \rule{0.75\textwidth}{1pt}
+    \vspace{1.2cm}
+
+    \begin{tabular}{rp{9.6cm}}
+        \textbf{Asignatura:} & Sistemas Operativos \\
+        \textbf{Grupo:} & 020-81 \\
+        \textbf{Docente:} & Oswaldo Alberto Romero Villalobos \\
+        \textbf{Integrantes:} & 1. Luis Felipe Mayorga Tibaquicha \hfill \texttt{20221020134} \\
+                              & 2. Henry Ricaurte Mora \hfill \texttt{20221020084} \\
+                              & 3. Cristian David Parroquiano \hfill \texttt{20222020192} \\
+        \textbf{Tecnología:} & JavaScript (Vanilla ES), HTML5 Web Components, CSS3 \\
+        \textbf{Entregable:} & Simulador Web en JavaScript y Diagramas UML \\
+        \textbf{Fecha:} & Noviembre de 2026 \\
+    \end{tabular}
+
+    \vfill
+    {\small\textcolor{muted}{Documento generado para la entrega y sustentación del laboratorio de gestión de procesos.}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==================== 1. INTRODUCCIÓN Y OBJETIVO ====================
+\section{Introducción y Objetivo}
+
+En un sistema operativo multiprogramado, múltiples procesos residen simultáneamente en la memoria principal compitiendo por el tiempo de procesador (CPU). Mientras un proceso espera por una operación de Entrada/Salida (E/S), el sistema operativo debe conmutar hacia otro proceso en estado \emph{listo} para maximizar la utilización del procesador y ofrecer tiempos de respuesta adecuados a los usuarios.
+
+\subsection{Objetivo del laboratorio}
+Reconocer la importancia de la gestión de procesos en un sistema operativo, especialmente en los algoritmos de planificación a corto plazo que controlan ``el turno justo'' en la ejecución de las tareas del sistema, mediante la implementación en JavaScript (ejecutable en navegadores web) de los algoritmos \textbf{FCFS}, \textbf{SJF}, \textbf{SRTF} y \textbf{Round Robin (RR)} con quantum ajustable, calculando automáticamente el retorno, el tiempo perdido, el tiempo de espera, la penalidad y el tiempo de respuesta para cada proceso.
+
+% ==================== 2. MARCO TEÓRICO ====================
+\section{Marco Teórico}
+
+\subsection{Multiprogramación y estados de un proceso}
+A diferencia de los sistemas monoprogramados (donde la CPU permanece ociosa durante cada bloqueo de E/S), la multiprogramación permite mantener varios procesos cargados en memoria y alternar su ejecución mediante el planificador a corto plazo (\emph{dispatcher}). Cada proceso atraviesa cinco estados principales durante su ciclo de vida:
+\begin{itemize}
+    \item \textbf{Nuevo (NEW)}: el proceso aún no alcanza su instante de llegada $I_i$.
+    \item \textbf{Listo (READY)}: dispone de todos los recursos necesarios y espera en la cola de listos por turno de CPU.
+    \item \textbf{En ejecución (RUNNING)}: posee actualmente la CPU y avanza su ráfaga de ejecución.
+    \item \textbf{Bloqueado (BLOCKED)}: espera la finalización de una operación de E/S antes de poder volver a competir por CPU.
+    \item \textbf{Terminado (TERMINATED)}: completó todas sus unidades de ejecución en el instante de finalización $I_f$.
+\end{itemize}
+
+\subsection{Algoritmos de planificación a corto plazo}
+\begin{enumerate}
+    \item \textbf{FCFS (\textit{First Come, First Served})}: política no apropiativa basada en una cola FIFO. Atiende los procesos según el orden en que ingresan a la cola de listos. Aunque es sencilla y libre de inanición, sufre del \emph{efecto convoy}: procesos cortos quedan retenidos detrás de procesos largos.
+    \item \textbf{SJF (\textit{Shortest Job First})}: política no apropiativa que elige de la cola de listos al proceso con menor duración total de ejecución ($t$). Minimiza el tiempo promedio de espera y retorno en cargas conocidas, pero puede provocar inanición en procesos de ráfaga larga.
+    \item \textbf{SRTF (\textit{Shortest Remaining Time First})}: variante apropiativa de SJF. Si al llegar o desbloquearse un proceso su tiempo restante es estrictamente menor que el tiempo restante del proceso activo en CPU, el planificador expropia al proceso actual y cede la CPU al más corto.
+    \item \textbf{RR (\textit{Round Robin})}: política apropiativa diseñada para entornos de tiempo compartido e interactivos. Mantiene una cola FIFO donde cada proceso recibe como máximo un \textbf{quantum} ($Q$) continuo de CPU. Si no termina ni se bloquea dentro de su quantum, es expropiado y reubicado al final de la cola, garantizando \emph{el turno justo} y evitando la inanición.
+\end{enumerate}
+
+\subsection{Métricas de evaluación}
+Para cada proceso con instante de llegada $I_i$ y tiempo total de CPU requerido $t$, y registrando el instante de primera ejecución en CPU ($t_{\text{1ª CPU}}$), el instante de finalización ($I_f$) y el tiempo total bloqueado ($B$), el simulador calcula:
+\begin{align}
+    \text{Retorno } (T) &= I_f - I_i \\
+    \text{Tiempo perdido} &= T - t = \text{Espera} + B \\
+    \text{Tiempo de espera} &= T - t - B \\
+    \text{Índice de penalidad } (I_p) &= \frac{T}{t} \\
+    \text{Tiempo de respuesta } (T_r) &= t_{\text{1ª CPU}} - I_i
+\end{align}
+
+A nivel global se reportan el \textbf{tiempo encendido} total, el \textbf{uso de CPU por procesos}, el tiempo consumido por el \textbf{despachador} (si se habilita el costo de cambio de contexto), la \textbf{CPU desocupada} (\emph{idle}) y los promedios aritméticos de todas las métricas anteriores.
+
+% ==================== 3. DISEÑO Y ARQUITECTURA ====================
+\section{Diseño e Implementación del Simulador}
+
+El simulador fue desarrollado en JavaScript puro (sin dependencias externas ni herramientas de compilación), organizado bajo el espacio de nombres global \texttt{window.ProcSim} y componentes personalizados del estándar \emph{Web Components} (\texttt{HTMLElement}). Esto permite abrir \texttt{index.html} directamente en cualquier navegador moderno.
+
+\subsection{Arquitectura por capas}
+La aplicación separa estrictamente la lógica de simulación, las definiciones de datos y la capa visual (Figura~\ref{fig:arch}):
+\begin{itemize}
+    \item \textbf{Capa de dominio (\texttt{models/})}: \texttt{ProcessSpec} valida entradas y bloqueos de E/S; \texttt{ProcessTransitions} controla las transiciones válidas de estado; \texttt{SchedulingAlgorithms} encapsula los metadatos de los cuatro algoritmos; y \texttt{SchedulerEngine} ejecuta la simulación discreta unidad por unidad.
+    \item \textbf{Capa de datos (\texttt{data/})}: \texttt{DefaultProcessData} provee tres conjuntos precargados: el taller de clase de \texttt{Planificación.xlsx} (procesos \texttt{A--G}), el ejemplo de las diapositivas de clase (\texttt{A--F}) y un conjunto clásico sin bloqueos (\texttt{P1--P5}).
+    \item \textbf{Capa de orquestación (\texttt{main.js})}: la clase \texttt{App} escucha los eventos personalizados (\texttt{CustomEvent}) emitidos por los controles, actualiza el motor y distribuye los reportes a las vistas.
+    \item \textbf{Capa de presentación (\texttt{components/})}: integrada por \texttt{<scheduler-panel>}, \texttt{<process-list>}, \texttt{<process-card>}, \texttt{<gantt-chart>}, \texttt{<cpu-stats>}, \texttt{<metrics-table>}, \texttt{<comparison-panel>} y \texttt{<event-log>}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Diagrama/Digrama_Lab_Final-1. Arquitectura del Simulador.drawio.png}
+    \caption{Arquitectura por capas del simulador web.}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{Diagrama de Clases UML}
+La Figura~\ref{fig:uml} detalla las clases reales implementadas en el proyecto, sus atributos, métodos públicos y relaciones de herencia (\texttt{HTMLElement}), composición (\texttt{App}, \texttt{ProcessList}, \texttt{SchedulerEngine}) y dependencia hacia los módulos de configuración y transiciones.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Diagrama/Digrama_Lab_Final-5. Diagrama de Clases UML.drawio.png}
+    \caption{Diagrama de Clases UML de la aplicación (\texttt{window.ProcSim} y Web Components).}
+    \label{fig:uml}
+\end{figure}
+
+\subsection{Máquina de estados y motor discreto}
+El cambio de estados de cada proceso está gobernado por la tabla de transiciones definida en \texttt{ProcessTransitions.js} (Figura~\ref{fig:states}). En cada unidad de tiempo $[t, t+1)$, el método \texttt{SchedulerEngine.step()} aplica una secuencia determinista (Figura~\ref{fig:flow}):
+\begin{enumerate}
+    \item Procesa desbloqueos cuya duración de E/S culmina en $t$ (\texttt{BLOCKED} $\rightarrow$ \texttt{READY}).
+    \item Admite procesos nuevos con $I_i = t$ (\texttt{NEW} $\rightarrow$ \texttt{READY}).
+    \item En \textbf{SRTF}, verifica si algún proceso listo tiene menor tiempo restante que el activo para expropiarlo.
+    \item Si la CPU está libre, invoca a \texttt{pickNextReady()} según el algoritmo seleccionado (aplicando 1 tick de despachador si la opción de costo de cambio de contexto está activa).
+    \item Registra el estado del tick $[t, t+1)$ en la línea de tiempo del diagrama de Gantt y actualiza contadores de espera/bloqueo.
+    \item Al cierre del tick ($t+1$), evalúa finalización (\texttt{remaining == 0}), inicio de bloqueo de E/S (\texttt{executed == atExecuted}) o expiración del quantum en \textbf{RR} (\texttt{quantumUsed >= Q}).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../Diagrama/Digrama_Lab_Final-2. Estados y Métricas del Proceso.drawio.png}
+    \caption{Ciclo de vida de cinco estados y fórmulas de métricas calculadas.}
+    \label{fig:states}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../Diagrama/Digrama_Lab_Final-3. Flujo del Motor (Tick a Tick).drawio.png}
+    \caption{Flujo de ejecución por unidad de tiempo en \texttt{SchedulerEngine.step()}.}
+    \label{fig:flow}
+\end{figure}
+
+% ==================== 4. RESULTADOS EXPERIMENTALES ====================
+\section{Resultados Experimentales y Análisis Comparativo}
+
+Para validar el funcionamiento del simulador se utilizó el conjunto de carga del taller de clase (\texttt{Planificación.xlsx}), compuesto por siete aplicaciones reales con múltiples bloqueos de E/S (Tabla~\ref{tab:input}).
+
+\begin{table}[H]
+    \centering
+    \caption{Datos de entrada del conjunto \textit{Taller de clase} (\texttt{A--G}).}
+    \label{tab:input}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{llccc}
+        \toprule
+        \textbf{ID} & \textbf{Proceso} & \textbf{Llegada ($I_i$)} & \textbf{Ejecución ($t$)} & \textbf{Bloqueos E/S (en CPU $\rightarrow$ duración)} \\
+        \midrule
+        A & Chrome     & 6 & 15 & $3 \rightarrow 3,\; 10 \rightarrow 2$ \\
+        B & Calendario & 7 & 5  & $1 \rightarrow 6,\; 3 \rightarrow 1$ \\
+        C & Discord    & 4 & 17 & $1 \rightarrow 5,\; 10 \rightarrow 10,\; 15 \rightarrow 3$ \\
+        D & Photoshop  & 5 & 8  & $3 \rightarrow 7,\; 5 \rightarrow 4$ \\
+        E & VS Code    & 2 & 11 & $4 \rightarrow 5,\; 10 \rightarrow 1$ \\
+        F & Kaspersky  & 1 & 20 & $5 \rightarrow 10,\; 10 \rightarrow 7,\; 15 \rightarrow 3$ \\
+        G & Word       & 3 & 9  & $5 \rightarrow 15$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Resultados detallados por algoritmo}
+
+Las Tablas~\ref{tab:fcfs} a~\ref{tab:rr3d1} presentan las métricas exactas reportadas por el simulador para \textbf{FCFS}, \textbf{SJF}, \textbf{SRTF} y \textbf{Round Robin} ($Q=3$ con y sin costo de despachador, además de la variante con $Q=4$ en la comparativa global).
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados detallados con \textbf{FCFS} (despachador = 0 u.t.).}
+    \label{tab:fcfs}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrrrr}
+        \toprule
+        \textbf{Proc.} & $I_i$ & $t$ & \textbf{Espera} & \textbf{Bloqueo} & $I_f$ & \textbf{Retorno ($T$)} & \textbf{T. Perdido} & \textbf{Penalidad ($I_p$)} & \textbf{Resp. ($T_r$)} \\
+        \midrule
+        A & 6 & 15 & 43 & 5  & 69 & 63 & 48 & 4.20  & 13 \\
+        B & 7 & 5  & 57 & 7  & 76 & 69 & 64 & 13.80 & 15 \\
+        C & 4 & 17 & 47 & 18 & 86 & 82 & 65 & 4.82  & 11 \\
+        D & 5 & 8  & 55 & 11 & 79 & 74 & 66 & 9.25  & 11 \\
+        E & 2 & 11 & 36 & 6  & 55 & 53 & 42 & 4.82  & 4  \\
+        F & 1 & 20 & 43 & 20 & 84 & 83 & 63 & 4.15  & 0  \\
+        G & 3 & 9  & 32 & 15 & 59 & 56 & 47 & 6.22  & 7  \\
+        \midrule
+        \textbf{Prom.} & — & \textbf{12.14} & \textbf{44.71} & \textbf{11.71} & — & \textbf{68.57} & \textbf{56.43} & \textbf{6.75} & \textbf{8.71} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados detallados con \textbf{SJF} (despachador = 0 u.t.).}
+    \label{tab:sjf}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrrrr}
+        \toprule
+        \textbf{Proc.} & $I_i$ & $t$ & \textbf{Espera} & \textbf{Bloqueo} & $I_f$ & \textbf{Retorno ($T$)} & \textbf{T. Perdido} & \textbf{Penalidad ($I_p$)} & \textbf{Resp. ($T_r$)} \\
+        \midrule
+        A & 6 & 15 & 43 & 5  & 69 & 63 & 48 & 4.20 & 33 \\
+        B & 7 & 5  & 6  & 7  & 25 & 18 & 13 & 3.60 & 2  \\
+        C & 4 & 17 & 47 & 18 & 86 & 82 & 65 & 4.82 & 38 \\
+        D & 5 & 8  & 10 & 11 & 34 & 29 & 21 & 3.63 & 1  \\
+        E & 2 & 11 & 20 & 6  & 39 & 37 & 26 & 3.36 & 13 \\
+        F & 1 & 20 & 43 & 20 & 84 & 83 & 63 & 4.15 & 0  \\
+        G & 3 & 9  & 11 & 15 & 38 & 35 & 26 & 3.89 & 7  \\
+        \midrule
+        \textbf{Prom.} & — & \textbf{12.14} & \textbf{25.71} & \textbf{11.71} & — & \textbf{49.57} & \textbf{37.43} & \textbf{3.95} & \textbf{13.43} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados detallados con \textbf{SRTF} (despachador = 0 u.t.).}
+    \label{tab:srtf}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrrrr}
+        \toprule
+        \textbf{Proc.} & $I_i$ & $t$ & \textbf{Espera} & \textbf{Bloqueo} & $I_f$ & \textbf{Retorno ($T$)} & \textbf{T. Perdido} & \textbf{Penalidad ($I_p$)} & \textbf{Resp. ($T_r$)} \\
+        \midrule
+        A & 6 & 15 & 29 & 5  & 55  & 49  & 34 & 3.27 & 11 \\
+        B & 7 & 5  & 1  & 7  & 20  & 13  & 8  & 2.60 & 1  \\
+        C & 4 & 17 & 43 & 18 & 82  & 78  & 61 & 4.59 & 34 \\
+        D & 5 & 8  & 6  & 11 & 30  & 25  & 17 & 3.13 & 4  \\
+        E & 2 & 11 & 18 & 6  & 37  & 35  & 24 & 3.18 & 0  \\
+        F & 1 & 20 & 63 & 20 & 104 & 103 & 83 & 5.15 & 0  \\
+        G & 3 & 9  & 0  & 15 & 27  & 24  & 15 & 2.67 & 0  \\
+        \midrule
+        \textbf{Prom.} & — & \textbf{12.14} & \textbf{22.86} & \textbf{11.71} & — & \textbf{46.71} & \textbf{34.57} & \textbf{3.51} & \textbf{7.14} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados detallados con \textbf{Round Robin ($Q=3$)} sin costo de despachador (0 u.t.).}
+    \label{tab:rr3d0}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrrrr}
+        \toprule
+        \textbf{Proc.} & $I_i$ & $t$ & \textbf{Espera} & \textbf{Bloqueo} & $I_f$ & \textbf{Retorno ($T$)} & \textbf{T. Perdido} & \textbf{Penalidad ($I_p$)} & \textbf{Resp. ($T_r$)} \\
+        \midrule
+        A & 6 & 15 & 51 & 5  & 77 & 71 & 56 & 4.73  & 10 \\
+        B & 7 & 5  & 42 & 7  & 61 & 54 & 49 & 10.80 & 13 \\
+        C & 4 & 17 & 47 & 18 & 86 & 82 & 65 & 4.82  & 8  \\
+        D & 5 & 8  & 29 & 11 & 53 & 48 & 40 & 6.00  & 8  \\
+        E & 2 & 11 & 44 & 6  & 63 & 61 & 50 & 5.55  & 2  \\
+        F & 1 & 20 & 43 & 20 & 84 & 83 & 63 & 4.15  & 0  \\
+        G & 3 & 9  & 40 & 15 & 67 & 64 & 55 & 7.11  & 4  \\
+        \midrule
+        \textbf{Prom.} & — & \textbf{12.14} & \textbf{42.29} & \textbf{11.71} & — & \textbf{66.14} & \textbf{54.00} & \textbf{6.17} & \textbf{6.43} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados detallados con \textbf{Round Robin ($Q=3$)} incluyendo despachador = 1 u.t.}
+    \label{tab:rr3d1}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrrrr}
+        \toprule
+        \textbf{Proc.} & $I_i$ & $t$ & \textbf{Espera} & \textbf{Bloqueo} & $I_f$ & \textbf{Retorno ($T$)} & \textbf{T. Perdido} & \textbf{Penalidad ($I_p$)} & \textbf{Resp. ($T_r$)} \\
+        \midrule
+        A & 6 & 15 & 83 & 5  & 109 & 103 & 88  & 6.87  & 17 \\
+        B & 7 & 5  & 54 & 7  & 73  & 66  & 61  & 13.20 & 20 \\
+        C & 4 & 17 & 83 & 18 & 122 & 118 & 101 & 6.94  & 10 \\
+        D & 5 & 8  & 53 & 11 & 77  & 72  & 64  & 9.00  & 14 \\
+        E & 2 & 11 & 76 & 6  & 95  & 93  & 82  & 8.45  & 4  \\
+        F & 1 & 20 & 78 & 20 & 119 & 118 & 98  & 5.90  & 1  \\
+        G & 3 & 9  & 66 & 15 & 93  & 90  & 81  & 10.00 & 7  \\
+        \midrule
+        \textbf{Prom.} & — & \textbf{12.14} & \textbf{70.43} & \textbf{11.71} & — & \textbf{94.29} & \textbf{82.14} & \textbf{8.62} & \textbf{10.43} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Comparativa global y análisis del ``turno justo''}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparativa global sobre el conjunto \textit{Taller de clase} (\texttt{A--G}).}
+    \label{tab:comp}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{lcccccccc}
+        \toprule
+        \textbf{Algoritmo} & \textbf{T. Enc.} & \textbf{Disp.} & \textbf{Idle} & \textbf{\% CPU} & \textbf{Prom. $T$} & \textbf{Prom. Esp.} & \textbf{Prom. $I_p$} & \textbf{Prom. $T_r$} \\
+        \midrule
+        FCFS ($D=0$)     & 86  & 0  & 1  & 98.84\% & 68.57 & 44.71 & 6.75 & 8.71  \\
+        SJF ($D=0$)      & 86  & 0  & 1  & 98.84\% & 49.57 & 25.71 & 3.95 & 13.43 \\
+        SRTF ($D=0$)     & 104 & 0  & 19 & 81.73\% & \textbf{46.71} & \textbf{22.86} & \textbf{3.51} & 7.14  \\
+        RR ($Q=3, D=0$)  & 86  & 0  & 1  & 98.84\% & 66.14 & 42.29 & 6.17 & \textbf{6.43}  \\
+        RR ($Q=3, D=1$)  & 122 & 36 & 1  & 69.67\% & 94.29 & 70.43 & 8.62 & 10.43 \\
+        RR ($Q=4, D=1$)  & 120 & 33 & 2  & 70.83\% & 89.14 & 65.29 & 8.31 & 11.86 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A partir de la Tabla~\ref{tab:comp} y la síntesis visual de la Figura~\ref{fig:cmp} se destacan tres conclusiones clave para la sustentación:
+\begin{itemize}
+    \item \textbf{Eficiencia vs. equidad}: \textbf{SRTF} y \textbf{SJF} obtienen los mejores promedios de retorno ($46.71$ y $49.57$), espera ($22.86$ y $25.71$) y penalidad ($3.51$ y $3.95$). Sin embargo, sacrifican la equidad sobre procesos largos o intermedios: en SJF, procesos como \texttt{C} ($T_r = 38$) y \texttt{A} ($T_r = 33$) esperan prolongadamente su primer turno; en SRTF, \texttt{F} se posterga hasta el instante $104$ ($I_p = 5.15$), dejando $19$ unidades de CPU desocupada al final cuando su último bloqueo ocurre en solitario.
+    \item \textbf{El ``turno justo'' en Round Robin}: en igualdad de condiciones ($D=0$), \textbf{RR ($Q=3$)} alcanza el menor tiempo de respuesta promedio ($T_r = 6.43$), reduciendo la penalidad extrema de procesos cortos como \texttt{B} frente a FCFS ($10.80$ vs. $13.80$) y garantizando que ningún proceso quede rezagado indefinidamente.
+    \item \textbf{Compromiso del Quantum ($Q$)}: al incorporar el costo del despachador ($D=1$), \textbf{RR ($Q=3$)} realiza $36$ cambios de contexto (30\% del tiempo encendido), mientras que subir a \textbf{RR ($Q=4$)} reduce la sobrecarga a $33$ cambios, mejora el retorno promedio ($89.14$ vs. $94.29$) y mantiene un tiempo de respuesta competitivo ($11.86$). Esto demuestra en la práctica por qué $Q$ debe equilibrar la capacidad de respuesta interactiva con la sobrecarga por conmutación de contexto.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Diagrama/Digrama_Lab_Final-4. Comparativa y Turno Justo.drawio.png}
+    \caption{Síntesis comparativa de algoritmos de planificación a corto plazo.}
+    \label{fig:cmp}
+\end{figure}
+
+% ==================== 5. PRUEBAS Y VERIFICACIÓN ====================
+\section{Pruebas y Verificación}
+
+El sistema fue validado en dos niveles:
+\begin{enumerate}
+    \item \textbf{Pruebas unitarias automatizadas (\texttt{tests/scheduler.test.js})}: ejecutadas en Node.js sobre los cuatro algoritmos y validando invariantes estrictos en cada simulación ($t_{\text{CPU}} + t_{\text{disp}} + t_{\text{idle}} = t_{\text{encendido}}$, $T = I_f - I_i$, $T - t = \text{Espera} + \text{Bloqueo}$, $I_p = T/t$, rechazo de entradas inválidas en \texttt{ProcessSpec} y coincidencia exacta con los valores de \textbf{SJF} del taller \texttt{Planificación.xlsx} y las diapositivas).
+    \item \textbf{Verificación funcional en navegador}: comprobación interactiva sin errores de consola ni de red, verificando el diagrama de Gantt, cambio dinámico de algoritmo y Quantum $Q$, activación del despachador, inserción de procesos personalizados y comportamiento responsivo tanto en escritorio ($1280\times 900$) como en pantalla angosta ($649\times 866$).
+\end{enumerate}
+
+% ==================== 6. CONCLUSIONES ====================
+\section{Conclusiones}
+
+\begin{itemize}
+    \item La implementación del simulador permitió comprobar de forma visual y cuantitativa cómo las políticas de planificación a corto plazo impactan directamente en el retorno, la espera, la penalidad y el tiempo de respuesta de los procesos.
+    \item No existe un algoritmo universalmente óptimo: \textbf{SJF} y \textbf{SRTF} favorecen la productividad y minimizan la espera promedio a costa de posible inanición en procesos largos, mientras que \textbf{Round Robin} materializa ``el turno justo'' repartiendo el procesador de forma equitativa mediante el ajuste del \emph{quantum} $Q$.
+    \item La separación entre el motor de simulación discreto (\texttt{SchedulerEngine}) y los \emph{Web Components} facilita la extensibilidad del laboratorio, la ejecución de pruebas unitarias independientes de la interfaz y la exportación directa de resultados para su análisis.
+\end{itemize}
+
+% ==================== REFERENCIAS ====================
+\begin{thebibliography}{9}
+    \bibitem{silberschatz} Material de clase: \textit{2.3 - Procesos - Gestión (multiprogramación)} y \textit{2.4 - Procesos - Algoritmos de planificación}. Asignatura Sistemas Operativos.
+    \bibitem{taller} Hoja de cálculo de clase: \textit{Planificación.xlsx} (escenarios FCFS, SJF, SRTF y Round Robin $Q=3$).
+    \bibitem{base} Repositorio base de arquitectura modular: \texttt{Kgnot/asignacion-de-memoria-principal}.
+\end{thebibliography}
+
+\end{document}
